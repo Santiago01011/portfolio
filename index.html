@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>Santiago Zapata, Software Engineer</title>
+    <meta
+      name="description"
+      content="Santiago Zapata is a software engineer in Buenos Aires designing production integrations, e-commerce platforms, Go daemons, and AI developer tooling."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Santiago Zapata, Software Engineer" />
+    <meta
+      property="og:description"
+      content="Production integrations, enterprise commerce platforms, local-first Go and Electron systems, and AI-assisted observability tools."
+    />
+    <link rel="alternate" type="text/plain" title="LLM Technical Dossier" href="./llms.txt" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e1b18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbf7f1' font-family='Georgia,serif' font-size='28' font-weight='600'%3ESZ%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://santiago01011.github.io/portfolio/#person",
+            "name": "Santiago Zapata",
+            "jobTitle": "Software Engineer",
+            "description": "Software engineer specializing in production integrations, enterprise e-commerce architecture, local-first desktop and Go systems, and AI-assisted developer tooling.",
+            "email": "mailto:santiagozapata2002@gmail.com",
+            "url": "https://santiago01011.github.io/portfolio/",
+            "sameAs": [
+              "https://github.com/Santiago01011",
+              "https://github.com/Santiago01011/integration-events-framework"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Buenos Aires",
+              "addressCountry": "AR"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "ProContacto"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidad Nacional de La Matanza (UNLaM)"
+            },
+            "knowsLanguage": ["es", "en"],
+            "knowsAbout": [
+              "Software Architecture",
+              "Enterprise System Integrations",
+              "SOAP and REST Protocols",
+              "Distributed Resilience and Circuit Breakers",
+              "Salesforce B2C Commerce",
+              "Salesforce Core and Apex",
+              "React and TypeScript",
+              "Go System Daemons",
+              "Model Context Protocol (MCP) Tooling"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://santiago01011.github.io/portfolio/#profile",
+            "mainEntity": {
+              "@id": "https://santiago01011.github.io/portfolio/#person"
+            },
+            "name": "Santiago Zapata, Software Engineer",
+            "inLanguage": ["en", "es"]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Integration Events Framework",
+            "codeRepository": "https://github.com/Santiago01011/integration-events-framework",
+            "programmingLanguage": ["Apex", "JavaScript", "HTML"],
+            "author": {
+              "@id": "https://santiago01011.github.io/portfolio/#person"
+            },
+            "description": "Open-source Salesforce 2GP package decoupling raw integration event emission from Custom Metadata severity rules and live kill switches."
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Semantic fallback for non-JS crawlers, RSS/AI fetchers, and accessibility -->
+      <main style="max-width: 820px; margin: 2rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>Santiago Zapata, Software Engineer</h1>
+        <p>
+          Software engineer in Buenos Aires designing production integrations, e-commerce platforms, Go daemons, and AI developer tools.
+          Full end-to-end ownership from client discovery and architecture decisions to testing, documentation, and long-term production reliability.
+        </p>
+        <h2>Selected production systems</h2>
+        <ul>
+          <li>
+            <strong>Healthcare Prescription Authorization Engine (Laboratorios Andromaco and IMED, ADESFA SOAP 1.1)</strong>:
+            Decoupled volatile cart state to eliminate silent session drops under Rhino string limits, added an atomic 6-digit message counter with collision retry, and built debounced frontend re-validation.
+          </li>
+          <li>
+            <strong>In-House Product Reviews and Loyalty Platform (Laboratorios Andromaco)</strong>:
+            Led Buy vs. Build evaluation and built an in-house reviews and customer loyalty platform with cached O(1) product reads, zero outbound HTTP on shopper threads, async batch CRM sync, and a keyboard-driven moderation console.
+          </li>
+          <li>
+            <strong>Multi-Brand Composable Storefront Architecture (Storefront Next, React 19, SCAPI)</strong>:
+            Full technical ownership of the commerce storefront layer, wiring React Router 7 loaders to SCAPI proxies, Page Designer editorial templates, and repeatable Business Manager environment seeding.
+          </li>
+          <li>
+            <strong>Enterprise Sync Resilience (SAP, ERP) and Observability</strong>:
+            Multi-store ERP circuit-breaker isolation (Zetti), an open-source Salesforce 2GP package monitoring SAP and middleware transports with live kill switches, and an AI-assisted MCP post-deploy log triage workbench.
+          </li>
+        </ul>
+        <p>
+          Plain-text technical dossier: <a href="./llms.txt">llms.txt</a> |
+          GitHub: <a href="https://github.com/Santiago01011">github.com/Santiago01011</a> |
+          Email: <a href="mailto:santiagozapata2002@gmail.com">santiagozapata2002@gmail.com</a>
+        </p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

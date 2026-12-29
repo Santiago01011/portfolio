@@ -1,0 +1,70 @@
+# Santiago Zapata
+
+Role: Software Engineer (Enterprise Integrations, Commerce Architecture, SAP/ERP Syncs, and AI Tooling)
+Location: Buenos Aires, Argentina
+Email: santiagozapata2002@gmail.com
+GitHub: https://github.com/Santiago01011
+Open Source Repository: https://github.com/Santiago01011/integration-events-framework
+Languages: Spanish (native), English (working proficiency for specs, PR reviews, and live client calls)
+
+## Summary
+
+Software engineer at ProContacto (March 2025 to present) and Computer Engineering student at Universidad Nacional de La Matanza (UNLaM).
+Works across the full software lifecycle: leading 1-to-many stakeholder discovery calls, running Buy vs. Build evaluations, writing architecture decisions, shipping across backend services, composable storefronts, and enterprise integrations, running live client demos, writing operational runbooks, training teams, and owning long-term production quality and support.
+
+Core domains: enterprise integrations (SOAP, REST, webhooks, SAP/ERP and logistics gateways), e-commerce architecture (Salesforce B2C Commerce, Storefront Next with React 19 and SCAPI, SFRA), Salesforce Core (Apex, Platform Events, LWC, 2GP packages), observability and AI developer tooling (Model Context Protocol apps), plus local-first Go and Electron engineering tools.
+
+## Selected Production Systems
+
+### 1. Healthcare Prescription Authorization Engine
+Context: Laboratorios Andromaco and IMED (ADESFA SOAP 1.1 gateway)
+Problem: Multi-item pharmacy checkouts silently dropped prescription authorization tokens due to Rhino engine session string caps, while legacy XML stubs failed strict ADESFA CDATA validation and concurrent cart edits triggered race conditions.
+Architecture:
+- Decoupled volatile cart state from user sessions into compact typed JSON payloads stored on the basket, with masked audit payloads on placed orders.
+- Built a persistent 6-digit atomic message counter backed by Custom Objects with automated retry on vendor collision codes.
+- Rebuilt service envelopes to match strict ADESFA SOAP 1.1 CDATA contracts, with non-destructive cart queries, authoritative burn on order placement, and automated rollback on cancellation.
+- Hooked pricing recalculation into raw list-price baselines to enforce mutual exclusivity with store coupons.
+- Added trailing-edge debouncing and double-click guards on cart mutations.
+Outcome: Eliminated silent session drops on large multi-item pharmacy carts and achieved strict vendor protocol compliance, backed by formal architecture decisions and automated unit and end-to-end test coverage.
+
+### 2. In-House Product Reviews and Loyalty Platform
+Context: Laboratorios Andromaco (Storefront, Business Manager, Salesforce Service Cloud)
+Problem: Adding ratings, verified reviews, and a customer loyalty program through commercial third-party SaaS meant high recurring licensing costs, heavy external storefront scripts, and isolated customer engagement silos.
+Architecture:
+- Led the Buy vs. Build evaluation with client stakeholders and designed a native commerce architecture connecting Product Reviews and Loyalty.
+- Kept shopper threads free of outbound CRM HTTP calls: submissions persist locally and drain asynchronously via chunked batch sync with exponential backoff and quarantine.
+- Served product detail page ratings in O(1) time via write-through product aggregates, a dedicated cache partition evicted on moderation, and nightly self-healing recomputation.
+- Enforced server-side verified purchase checks, parent-kit review rules, and privacy masking.
+- Built a keyboard-driven Business Manager moderation workstation with optimistic UI, an undo buffer, and a structured rejection taxonomy including pharmacovigilance.
+Outcome: Replaced recurring external SaaS licensing with an owned platform connecting Reviews and Loyalty, delivered end to end through live demos, operational runbooks, moderator training, and broad automated test coverage.
+
+### 3. Multi-Brand Composable Storefront Architecture
+Context: Multi-Location Food and Retail E-Commerce (Storefront Next, React 19, React Router 7, SCAPI)
+Problem: Composable storefronts drift out of sync with Business Manager catalogs, Page Designer editorial regions, store-level availability, and OMS flows across environments.
+Architecture:
+- Full technical ownership of the commerce storefront side on Managed Runtime, wiring React Router 7 loaders to SCAPI proxies and Page Designer regions.
+- Built repeatable Business Manager seed pipelines hydrating stores, catalogs, pricebooks, and Page Designer payloads for clean dev and staging environments.
+- Aligned multi-channel fulfillment boundaries (pickup, table-QR, delivery) with downstream OMS and brand preferences.
+Outcome: Reproducible multi-brand composable storefront delivery and ongoing production ownership from fresh sandbox seeding through release.
+
+### 4. Enterprise Sync Resilience (SAP, ERP) and Observability
+Context: Multi-store ERP syncs (Zetti), open-source 2GP package for SAP/middleware monitoring, and AI-assisted MCP triage workbench
+Problem: Shared circuit breakers let one stale store IP stall healthy ERP syncs, conventional Apex logging hardcoded severity rules requiring deployments to silence looping jobs, and raw post-deploy logs buried regressions in deprecation noise.
+Architecture:
+- Isolated failing ERP branch endpoints and gated OAuth refreshes strictly on genuine 401 responses, paired with operator-driven reconciliation jobs and dry-run CSV reports.
+- Published Integration Events Framework (https://github.com/Santiago01011/integration-events-framework), an org-agnostic 2GP Unlocked Package decoupling raw Platform Event emission from Custom Metadata severity rules and live kill switches across SAP and middleware transports.
+- Built SFCC Log Center, an interactive MCP App workbench grouping stacktraces by fingerprint, applying shared negation filters and watchlists, mapping local git suspect commits, and outputting SAFE/CAUTION/HOLD release verdicts.
+Outcome: Protected healthy store ERP syncs from cascading retries, made SAP/middleware observability and kill switches deploy-free, and turned post-deploy log triage into repeatable human-and-AI baseline checks.
+
+## Production Fixes and Engineering Tooling
+
+- Salesforce Core Trigger Profiling: Built a non-destructive Database.setSavepoint() profiling harness in production, replaced static trigger sets with context-aware recursion guards, and cached repeated metadata lookups to bring complex Case saves safely below governor limits.
+- Service Cloud to Storefront Push Mirror: Replaced synchronous outbound SOQL portal queries with authenticated push webhooks writing to an indexed local mirror, decoupling storefront latency and uptime from CRM maintenance windows.
+- Andreani Logistics Gateway: Added alphanumeric postal code normalization, a minimum volumetric guard for lightweight promotional samples, and carrier rate caching to eliminate silent checkout shipping quote drops.
+- JiraTimeFlow and System-AI (Go / Electron / MCP): Personal local-first Electron and React 19 time tracker (atomic weekly JSON persistence, encrypted credentials, explicit confirmable Jira worklog sync) paired with a lightweight Go systemd daemon (Unix socket event bus, PDP/PEP policy engine, deterministic fast path) and persistent MCP memory.
+
+## Credentials
+
+- Current role: Software and Commerce Engineer at ProContacto (March 2025 to present)
+- Education: Computer Engineering (Ingenieria en Informatica), UNLaM (2022 to present)
+- Salesforce Trailhead: Ranger, Agentblazer Champion 2026

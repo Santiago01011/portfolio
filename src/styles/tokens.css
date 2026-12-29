@@ -1,0 +1,74 @@
+/* ==========================================================================
+   COLOR SCHEME & EDITORIAL DESIGN TOKENS
+   Follows Modern Web Guidance light-dark() + <meta name="color-scheme">
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --bg: light-dark(#fbf7f1, #141210);
+  --bg-soft: light-dark(#f3ece1, #1c1916);
+  --surface: light-dark(#fffdf9, #221e1a);
+  --surface-hover: light-dark(#faf4eb, #2a2520);
+  --header-bg: light-dark(rgba(251, 247, 241, 0.94), rgba(20, 18, 16, 0.94));
+
+  /* Typography & Ink */
+  --ink: light-dark(#1e1b18, #f5efe6);
+  --ink-soft: light-dark(#564f47, #bdb4a9);
+  --ink-muted: light-dark(#766e64, #8f867c);
+
+  /* Accents */
+  --accent: light-dark(#c85a32, #e47b52);
+  --accent-ink: light-dark(#ffffff, #141210);
+  --accent-soft: light-dark(rgba(200, 90, 50, 0.1), rgba(228, 123, 82, 0.15));
+  --cloud: light-dark(#2b6e8c, #6bb3d2);
+  --cloud-soft: light-dark(rgba(43, 110, 140, 0.1), rgba(107, 179, 210, 0.14));
+
+  /* Borders & Elevation */
+  --line: light-dark(rgba(30, 27, 24, 0.1), rgba(245, 239, 230, 0.11));
+  --line-strong: light-dark(rgba(30, 27, 24, 0.2), rgba(245, 239, 230, 0.22));
+  --shadow-sm: light-dark(
+    0 2px 10px rgba(30, 24, 18, 0.05),
+    0 2px 12px rgba(0, 0, 0, 0.28)
+  );
+  --shadow-lg: light-dark(
+    0 24px 60px rgba(40, 30, 20, 0.1),
+    0 28px 70px rgba(0, 0, 0, 0.45)
+  );
+
+  /* Font Stacks */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion Curves (UI Motion skill) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --expo-out: linear(
+    0 0%,
+    0.1684 2.66%,
+    0.3165 5.49%,
+    0.446 8.52%,
+    0.5581 11.78%,
+    0.6535 15.29%,
+    0.7341 19.11%,
+    0.8011 23.3%,
+    0.8557 27.93%,
+    0.8962 32.68%,
+    0.9283 38.01%,
+    0.9529 44.08%,
+    0.9711 51.14%,
+    0.9833 59.06%,
+    0.9915 68.74%,
+    1 100%
+  );
+}
