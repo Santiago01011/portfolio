@@ -180,11 +180,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           {
             id: 'imed-selector',
             label: 'Benefit selector',
-            kind: 'image',
-            src: 'assets/projects/andromaco/imed-benefit-selector.webp',
-            alt: 'Unified checkout discount selector normalizing promo codes, Club La Nacion, and IMED laboratory prescription benefits',
+            kind: 'video',
+            src: 'assets/projects/andromaco/benefit-selector-live.mp4',
+            posterSrc: 'assets/projects/andromaco/benefit-selector-poster.webp',
+            alt: 'Live recording of the unified checkout discount selector handling promo codes, IMED medical vouchers, and Andromaco loyalty benefits',
             caption:
-              'Unified checkout selector normalizing promo codes, Club La Nación, and IMED SOAP/XML laboratory benefits inside one flow.',
+              'Live capture of the current checkout selector unifying promo codes, IMED SOAP/XML medical vouchers, and loyalty benefits.',
           },
           {
             id: 'imed-address',
@@ -227,6 +228,16 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         ],
         tabs: [
           {
+            id: 'loyalty-live',
+            label: 'Loyalty',
+            kind: 'video',
+            src: 'assets/projects/andromaco/loyalty-live.mp4',
+            posterSrc: 'assets/projects/andromaco/loyalty-poster.webp',
+            alt: 'Live recording of the Andromaco loyalty selector modal, combinable point redemptions, undo toast, and multi-brand points dashboard',
+            caption:
+              'Live capture of the loyalty redemption modal in cart (combinable tiers with instant undo) and the multi-brand points dashboard.',
+          },
+          {
             id: 'reviews-moderation',
             label: 'Moderation',
             kind: 'image',
@@ -248,7 +259,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           },
           {
             id: 'reviews-core',
-            label: 'CRM report',
+            label: 'CRM',
             kind: 'image',
             src: 'assets/projects/andromaco/reviews-core-report.png',
             alt: 'Sanitized Salesforce Service Cloud report showing asynchronously synced storefront reviews by rating',
@@ -523,11 +534,12 @@ Post-Delivery Review -> Verified Purchase & Kit Gate -> Local Custom Object
           {
             id: 'imed-selector',
             label: 'Selector de beneficios',
-            kind: 'image',
-            src: 'assets/projects/andromaco/imed-benefit-selector.webp',
-            alt: 'Selector unificado de descuentos en checkout con cupones, Club La Nación y bonos IMED de laboratorio',
+            kind: 'video',
+            src: 'assets/projects/andromaco/benefit-selector-live.mp4',
+            posterSrc: 'assets/projects/andromaco/benefit-selector-poster.webp',
+            alt: 'Grabación en vivo del selector unificado de descuentos en checkout con códigos promocionales, bonos médicos IMED y fidelidad',
             caption:
-              'Selector unificado en checkout integrando cupones, Club La Nación y bonos SOAP/XML de laboratorio en un solo flujo.',
+              'Captura en vivo del selector actual en checkout unificando códigos promocionales, bonos médicos SOAP/XML de IMED y beneficios de fidelidad.',
           },
           {
             id: 'imed-address',
@@ -569,6 +581,16 @@ Post-Delivery Review -> Verified Purchase & Kit Gate -> Local Custom Object
           'Control de permisos nativo de Business Manager y taxonomía estructurada de rechazo cubriendo farmacovigilancia, logística y privacidad.',
         ],
         tabs: [
+          {
+            id: 'loyalty-live',
+            label: 'Fidelidad',
+            kind: 'video',
+            src: 'assets/projects/andromaco/loyalty-live.mp4',
+            posterSrc: 'assets/projects/andromaco/loyalty-poster.webp',
+            alt: 'Grabación en vivo del modal de beneficios Andrómaco, canje combinable de puntos, aviso deshacer y panel multi-marca de puntos',
+            caption:
+              'Captura en vivo del modal de fidelidad en carrito (beneficios combinables con deshacer inmediato) y panel multi-marca de puntos.',
+          },
           {
             id: 'reviews-moderation',
             label: 'Moderación',
