@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
-import type { CaseStudyItem, PortfolioContent } from '../data/portfolio';
+import type { CaseStudyItem, Locale, PortfolioContent } from '../data/portfolio';
 import { assetUrl } from '../data/site';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
 
 interface CaseStudyRowProps {
   item: CaseStudyItem;
+  locale: Locale;
   actions: PortfolioContent['actions'];
 }
 
-export const CaseStudyRow: React.FC<CaseStudyRowProps> = ({ item, actions }) => {
+export const CaseStudyRow: React.FC<CaseStudyRowProps> = ({ item, locale, actions }) => {
   const [activeTabId, setActiveTabId] = useState(() => item.tabs[0].id);
   const [motionEnabled, setMotionEnabled] = useState(
     () =>
@@ -110,7 +112,7 @@ export const CaseStudyRow: React.FC<CaseStudyRowProps> = ({ item, actions }) => 
         <figure className="proof-figure">
           {activeTab.kind === 'diagram' ? (
             <div className="proof-diagram-box">
-              <pre className="proof-diagram">{activeTab.diagram}</pre>
+              <ArchitectureDiagram diagramId={activeTab.diagramId} locale={locale} />
             </div>
           ) : activeTab.kind === 'video' ? (
             <div className="proof-media-box">

@@ -1,4 +1,5 @@
 import { IEF_REPO_URL } from './site';
+import type { DiagramId } from '../components/ArchitectureDiagram';
 
 export type Locale = 'en' | 'es';
 
@@ -26,7 +27,7 @@ export type ProofMediaTab =
       id: string;
       label: string;
       kind: 'diagram';
-      diagram: string;
+      diagramId: DiagramId;
       caption: string;
     };
 
@@ -201,11 +202,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             id: 'imed-flow',
             label: 'Flow',
             kind: 'diagram',
-            diagram: `Checkout Cart (debounced re-validation + race guard)
-  -> Integration Middleware + Atomic 6-Digit IdMsj Counter (collision retry)
-  -> SOAP 1.1 CDATA Envelope -> IMED ADESFA Gateway
-  -> Compact Typed Basket State -> Idempotent List-Price Recalculation
-  -> Authoritative Burn on PlaceOrder + Automated Rollback on Cancel`,
+            diagramId: 'imed-flow',
             caption:
               'End-to-end authorization lifecycle keeping volatile preview state out of user sessions and isolating burn semantics.',
           },
@@ -271,10 +268,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             id: 'reviews-flow',
             label: 'Flow',
             kind: 'diagram',
-            diagram: `Shopper PDP Read -> Precomputed Product Aggregates + Dedicated Cache (O(1), no remote HTTP)
-Post-Delivery Review -> Verified Purchase & Kit Gate -> Local Custom Object
-  -> Keyboard Moderation Workstation (undo buffer, taxonomy) -> Cache Invalidation
-  -> Chunked Async Batch Sync (backoff + quarantine) -> Service Cloud + Loyalty`,
+            diagramId: 'reviews-flow',
             caption:
               'Zero-outbound-HTTP shopper path paired with cached reads, keyboard moderation, and asynchronous Service Cloud and Loyalty synchronization.',
           },
@@ -318,11 +312,7 @@ Post-Delivery Review -> Verified Purchase & Kit Gate -> Local Custom Object
             id: 'composable-arch',
             label: 'Architecture',
             kind: 'diagram',
-            diagram: `React 19 + React Router 7 Storefront (Managed Runtime)
-  -> Route Loaders & SCAPI Proxies (catalog, store selection, basket, checkout)
-  -> Page Designer Editorial Regions & Variation Masters
-  -> Automated Business Manager Seed Hydration (stores, catalogs, pricebooks, JSON)
-  -> Multi-Channel Fulfillment Alignment (pickup, delivery, OMS)`,
+            diagramId: 'composable-arch',
             caption:
               'Composable storefront architecture aligning React 19 frontend delivery with SCAPI contracts and repeatable Business Manager state.',
           },
@@ -555,11 +545,7 @@ Post-Delivery Review -> Verified Purchase & Kit Gate -> Local Custom Object
             id: 'imed-flow',
             label: 'Flujo',
             kind: 'diagram',
-            diagram: `Carrito / Checkout (re-consulta con debounce y guarda de carrera)
-  -> Middleware de Integración + Contador Atómico IdMsj (reintento ante colisión)
-  -> Envoltorio SOAP 1.1 CDATA -> Gateway ADESFA IMED
-  -> Estado Compacto en Basket -> Recálculo Idempotente sobre Precio Lista
-  -> Consumo Autoritativo en Orden + Reversión Automática ante Cancelación`,
+            diagramId: 'imed-flow',
             caption:
               'Ciclo completo de autorización manteniendo el estado volátil fuera de sesión y aislando el consumo real.',
           },
@@ -625,10 +611,7 @@ Post-Delivery Review -> Verified Purchase & Kit Gate -> Local Custom Object
             id: 'reviews-flow',
             label: 'Flujo',
             kind: 'diagram',
-            diagram: `Lectura en PDP -> Agregados Precalculados + Caché Dedicada (O(1), sin HTTP remoto)
-Envío Post-Entrega -> Validación de Compra y Kits -> Custom Object Local
-  -> Consola de Moderación por Teclado (deshacer y taxonomía) -> Invalidación Caché
-  -> Sync Asíncrono por Lotes (backoff + cuarentena) -> Service Cloud + Fidelidad`,
+            diagramId: 'reviews-flow',
             caption:
               'Camino de compra sin HTTP saliente, lecturas cacheadas, moderación por teclado y sincronización asíncrona con Service Cloud y Fidelidad.',
           },
@@ -672,11 +655,7 @@ Envío Post-Entrega -> Validación de Compra y Kits -> Custom Object Local
             id: 'composable-arch',
             label: 'Arquitectura',
             kind: 'diagram',
-            diagram: `Storefront React 19 + React Router 7 (Managed Runtime)
-  -> Route Loaders y Proxies SCAPI (catálogo, selección de local, carrito, checkout)
-  -> Regiones Editoriales Page Designer y Variation Masters
-  -> Hidratación Automatizada de Business Manager (locales, catálogos, precios, JSON)
-  -> Alineación Multi-Canal (retiro en local, delivery, OMS)`,
+            diagramId: 'composable-arch',
             caption:
               'Arquitectura composable alineando entregas frontend en React 19 con contratos SCAPI y estado reproducible en Business Manager.',
           },

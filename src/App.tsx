@@ -107,7 +107,12 @@ export function App() {
 
             <div className="case-list">
               {content.cases.map(item => (
-                <CaseStudyRow key={item.id} item={item} actions={content.actions} />
+                <CaseStudyRow
+                  key={item.id}
+                  item={item}
+                  locale={locale}
+                  actions={content.actions}
+                />
               ))}
             </div>
           </div>

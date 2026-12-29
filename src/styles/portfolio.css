@@ -569,20 +569,77 @@ button {
   border-radius: 8px;
   border: 1px solid var(--line);
   background-color: var(--bg-soft);
-  padding: 1.15rem 1.2rem;
-  min-height: 220px;
+  aspect-ratio: 16 / 10;
   display: flex;
   align-items: center;
-  overflow-x: auto;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.proof-diagram {
-  margin: 0;
+.arch-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.svg-lane-label,
+.svg-lane-label-cloud {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--ink-muted);
+}
+
+.svg-lane-label-cloud {
+  fill: var(--cloud);
+}
+
+.svg-node-title {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.svg-node-title-sm {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.svg-node-sub {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  fill: var(--ink-soft);
+}
+
+.svg-node-mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.65;
-  color: var(--ink);
-  white-space: pre;
+  font-size: 9.5px;
+  fill: var(--ink-muted);
+}
+
+.svg-edge-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.svg-tag-cloud {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--cloud);
+}
+
+.svg-tag-accent {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--accent);
 }
 
 .proof-caption {
